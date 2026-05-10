@@ -1,0 +1,324 @@
+/* CSS reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis de cor */
+:root {
+    --azul-bebe:    #a8c8e8;   /* cor principal clara */
+    --azul-medio:   #6fa8d0;   /* cor intermediária */
+    --azul-escuro:  #3d7aab;   /* cor principal escura */
+    --cinza-claro:  #f0f2f5;   /* fundo da página */
+    --cinza-medio:  #d0d5dd;   /* bordas e divisores */
+    --cinza-escuro: #6b7280;   /* textos secundários */
+    --cinza-texto:  #374151;   /* texto principal */
+    --branco:       #ffffff;
+}
+
+/* Body */
+body {
+    background-color: var(--cinza-claro); /* cor de fundo geral */
+    color: var(--cinza-texto);            /* cor padrão de todo texto */
+    font-family: 'Segoe UI', Verdana, sans-serif; /* fonte */
+    font-size: 16px;                      /* tamanho base do texto */
+    line-height: 1.7;                     /* espaçamento entre linhas */
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 60%, var(--azul-bebe) 100%);
+    /*           ↑ tipo gradiente   ↑ ângulo (0=cima, 90=direita, 135=diagonal) */
+    color: var(--branco);
+    padding: 40px 20px 0;
+    box-shadow: 0 4px 20px rgba(61, 122, 171, 0.35);
+    /*          ↑ sem offset horizontal
+                   ↑ 4px para baixo
+                        ↑ 20px de espalhamento
+                              ↑ cor em rgba (R, G, B, opacidade 0-1) */
+}
+
+/* Conteudo do header */
+.header-content {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Foto de perfil */
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--branco);
+    box-shadow: var(--sombra-suave);
+    flex-shrink: 0;
+}
+
+/* Titulo header h1 */
+.header-texto h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+/* Paragrafo header */
+.header-texto p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 6px;
+}
+
+/* Nav */
+nav {
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(4px);
+}
+
+/* Alinhamento do Nav */
+nav ul {
+    max-width: 900px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 10px;
+}
+
+/* Estilo dos blocos do NaV */
+nav ul li a {
+    display: block;
+    color: var(--branco);
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Quando coloca o mouse em cima dos itens do Nav */
+nav ul li a:hover {
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+}
+
+/* Quando clica em cima do elemento Nav */
+nav ul li a:active {
+    background-color: var(--cinza-medio);
+    color: var(--azul-escuro);
+}
+
+/* Main */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Article */
+.article {
+    background-color: var(--branco);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    box-shadow: var(--sombra-suave);
+    border-left: 5px solid var(--azul-bebe);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.article:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* TÍTULOS DE SEÇÃO */
+.card h2 {
+    font-size: 1.5rem;
+    color: var(--azul-escuro);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cinza-medio);
+    position: relative;
+}
+
+.card h2::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul-medio), var(--azul-bebe));
+    border-radius: 2px;
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+}
+
+/* LISTAS */
+.card ul {
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card ul li {
+    background: linear-gradient(135deg, var(--azul-bebe), var(--azul-medio));
+    color: var(--branco);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(61, 122, 171, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card ul li:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(61, 122, 171, 0.35);
+}
+
+/* FORMULÁRIO */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--cinza-escuro);
+    margin-top: 6px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--cinza-medio);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--cinza-texto);
+    background-color: var(--cinza-claro);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 3px rgba(111, 168, 208, 0.2);
+    background-color: var(--branco);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+form button {
+    margin-top: 10px;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(61, 122, 171, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(61, 122, 171, 0.4);
+    filter: brightness(1.08);
+}
+
+form button:active {
+    transform: translateY(0);
+    box-shadow: var(--sombra-suave);
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(135deg, var(--azul-escuro), var(--cinza-escuro));
+    color: var(--cinza-medio);
+    text-align: center;
+    padding: 32px 20px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+footer p:first-child {
+    color: var(--branco);
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.footer-links a {
+    color: var(--azul-bebe);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 14px;
+    border: 1.5px solid var(--azul-bebe);
+    border-radius: 20px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    background-color: var(--azul-bebe);
+    color: var(--azul-escuro);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-texto h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    nav ul li a {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    form button {
+        width: 100%;
+        align-self: stretch;
+    }
+}
